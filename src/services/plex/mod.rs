@@ -9,5 +9,5 @@ pub mod transcode_profile;
 
 #[cfg(test)]
 mod e2e_tests;
-#[cfg(test)]
-mod fake_server;
+#[cfg(any(test, feature = "fake-server"))]
+pub mod fake_server;

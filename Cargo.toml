@@ -49,6 +49,8 @@ futures = "0.3.32"
 mpris-server = { version = "0.10", optional = true }
 libmpv2 = { version = "6.0", optional = true, features = ["render"] }
 libmpv2-sys = { version = "4.0.1", optional = true }
+# Only for the fake-server feature (the tests use it as a dev-dependency).
+axum = { version = "0.8", optional = true }
 
 [dev-dependencies]
 axum = "0.8"
@@ -63,6 +65,9 @@ default = ["gtk"]
 # library (src/lib.rs) is the core alone: db, models, services, settings.
 gtk = ["dep:relm4", "dep:gtk", "dep:adw", "dep:gst", "dep:gst-video", "dep:mpris-server"]
 integration = []
+# Exposes services::plex::fake_server outside the tests, for another
+# interface's offline demo mode.
+fake-server = ["dep:axum", "tokio/net"]
 mpv = ["gtk", "dep:libmpv2", "dep:libmpv2-sys"]
 
 [[bin]]
