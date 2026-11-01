@@ -8,13 +8,13 @@ description = "A modern, native media player for the Linux desktop"
 
 [dependencies]
 # UI
-relm4 = { version = "0.11", features = ["libadwaita"] }
-gtk = { version = "0.11", package = "gtk4", features = ["v4_14"] }
-adw = { version = "0.9", package = "libadwaita", features = ["v1_5"] }
+relm4 = { version = "0.11", features = ["libadwaita"], optional = true }
+gtk = { version = "0.11", package = "gtk4", features = ["v4_14"], optional = true }
+adw = { version = "0.9", package = "libadwaita", features = ["v1_5"], optional = true }
 
 # Video backend (GStreamer)
-gst = { version = "0.25", package = "gstreamer" }
-gst-video = { version = "0.25", package = "gstreamer-video" }
+gst = { version = "0.25", package = "gstreamer", optional = true }
+gst-video = { version = "0.25", package = "gstreamer-video", optional = true }
 
 # HTTP + serialization
 reqwest = { version = "0.13", default-features = false, features = ["json", "query", "form", "rustls", "webpki-roots"] }
@@ -46,7 +46,7 @@ tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 # System
 libc = "0.2"
 futures = "0.3.32"
-mpris-server = "0.10"
+mpris-server = { version = "0.10", optional = true }
 libmpv2 = { version = "6.0", optional = true, features = ["render"] }
 libmpv2-sys = { version = "4.0.1", optional = true }
 
@@ -58,8 +58,17 @@ tokio = { version = "1", features = ["net"] }
 wiremock = "0.6"
 
 [features]
+default = ["gtk"]
+# The GTK/libadwaita app, its GStreamer player and MPRIS. Without it, the
+# library (src/lib.rs) is the core alone: db, models, services, settings.
+gtk = ["dep:relm4", "dep:gtk", "dep:adw", "dep:gst", "dep:gst-video", "dep:mpris-server"]
 integration = []
-mpv = ["dep:libmpv2", "dep:libmpv2-sys"]
+mpv = ["gtk", "dep:libmpv2", "dep:libmpv2-sys"]
+
+[[bin]]
+name = "reel"
+path = "src/main.rs"
+required-features = ["gtk"]
 
 [profile.release]
 lto = true

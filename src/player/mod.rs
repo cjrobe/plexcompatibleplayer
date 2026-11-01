@@ -1,11 +1,15 @@
 // Player module — migrated to components::player::video_player.
 
+#[cfg(feature = "gtk")]
 pub mod backend;
+#[cfg(feature = "gtk")]
 pub mod capabilities;
+#[cfg(feature = "gtk")]
 pub mod gst_pipeline;
 #[cfg(feature = "mpv")]
 pub mod mpv_backend;
 pub mod subtitles;
+#[cfg(feature = "gtk")]
 pub mod tracks;
 
 /// Playback state for MPRIS and other external consumers.

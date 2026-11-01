@@ -7,9 +7,11 @@ pub mod jellyfin;
 pub mod library_filter;
 #[allow(dead_code)]
 pub mod media_source;
+#[cfg(feature = "gtk")]
 pub mod mpris;
 #[allow(dead_code)]
 pub mod plex;
+#[cfg(feature = "gtk")]
 pub mod screensaver;
 #[allow(dead_code)]
 pub mod session_cache;
