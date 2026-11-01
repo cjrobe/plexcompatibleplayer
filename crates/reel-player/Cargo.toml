@@ -1,0 +1,22 @@
+[package]
+name = "reel-player"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "A Plex and Jellyfin player on Reel's core"
+publish = false
+
+[dependencies]
+reel = { path = "../..", default-features = false, features = ["fake-server"] }
+eframe = "0.37"
+egui = "0.37"
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+dirs = "6"
+open = "5"
+serde_json = "1"
+image = { version = "0.25", default-features = false, features = ["png"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[lints.rust]
+warnings = "deny"
