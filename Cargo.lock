@@ -4098,6 +4098,7 @@ dependencies = [
  "relm4",
  "relm4-components",
  "relm4-icons",
+ "relm4-shim",
  "reqwest",
  "sea-orm",
  "sea-orm-migration",
@@ -4227,6 +4228,15 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 2.0.106",
+]
+
+[[package]]
+name = "relm4-shim"
+version = "0.10.0"
+dependencies = [
+ "flume",
+ "tokio",
+ "tracing",
 ]
 
 [[package]]

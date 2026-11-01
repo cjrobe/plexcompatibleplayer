@@ -14,24 +14,35 @@ categories = ["multimedia", "gui"]
 # - Linux: Both mpv and gstreamer backends
 # - macOS: Only gstreamer (mpv has OpenGL issues)
 # Note: Use --no-default-features --features gstreamer on macOS
-default = ["mpv", "gstreamer"]
+default = ["gtk", "mpv", "gstreamer"]
+
+# The GTK/libadwaita app: ui, app, player and the reel binary.
+# Without it the crate is the core alone (backends, db, cache, services,
+# workers), with crates/relm4-shim standing in for Relm4.
+gtk = ["dep:gtk4", "dep:gdk4", "dep:gdk-pixbuf", "dep:libadwaita", "dep:relm4", "dep:relm4-components", "dep:relm4-icons", "dep:gettext-rs", "dep:glib-build-tools"]
 
 # Media player backends
-mpv = ["dep:libmpv2", "dep:libmpv2-sys"]
-gstreamer = ["dep:gstreamer", "dep:gstreamer-video", "dep:gstreamer-player", "dep:gstreamer-pbutils"]
+mpv = ["gtk", "dep:libmpv2", "dep:libmpv2-sys"]
+gstreamer = ["gtk", "dep:gstreamer", "dep:gstreamer-video", "dep:gstreamer-player", "dep:gstreamer-pbutils"]
+
+[[bin]]
+name = "reel"
+path = "src/main.rs"
+required-features = ["gtk"]
 
 [dependencies]
 # GTK and UI (required for Relm4)
-gtk4 = { version = "0.10", features = ["v4_14"] }
-gdk4 = { version = "0.10", features = ["v4_14"] }
-gdk-pixbuf = { version = "0.21" }
+gtk4 = { version = "0.10", features = ["v4_14"], optional = true }
+gdk4 = { version = "0.10", features = ["v4_14"], optional = true }
+gdk-pixbuf = { version = "0.21", optional = true }
 
-libadwaita = { version = "0.8", features = ["v1_5"] }
+libadwaita = { version = "0.8", features = ["v1_5"], optional = true }
 
 # Relm4
-relm4 = { version = "0.10" }
-relm4-components = { version = "0.10" }
-relm4-icons = { version = "0.10" }
+relm4 = { version = "0.10", optional = true }
+relm4-components = { version = "0.10", optional = true }
+relm4-icons = { version = "0.10", optional = true }
+relm4-shim = { path = "crates/relm4-shim" }
 tracker = { version = "0.2" }
 
 # Media playback - GStreamer (all platforms)
@@ -95,7 +106,7 @@ sysinfo = "0.35"
 self_update = { version = "0.41", features = ["archive-tar", "archive-zip", "compression-flate2", "compression-zip-deflate"] }
 
 # Localization
-gettext-rs = { version = "0.7", features = ["gettext-system"] }
+gettext-rs = { version = "0.7", features = ["gettext-system"], optional = true }
 
 # Platform-specific media playback dependencies
 [target.'cfg(not(target_os = "macos"))'.dependencies]
@@ -110,7 +121,7 @@ tower = "0.5"
 testcontainers = "0.23"
 
 [build-dependencies]
-glib-build-tools = { version = "0.21" }
+glib-build-tools = { version = "0.21", optional = true }
 
 [profile.release]
 lto = true
